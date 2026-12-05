@@ -56,7 +56,7 @@ function toMs(v) {
 // league-wide feed instead. Shape: { injuries: [{id, displayName, injuries: [...]}] }
 async function fetchLeagueInjuries(leagueSlug) {
   const path = getSportPath(leagueSlug);
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${path}/${leagueSlug}/injuries`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${path}/${leagueSlug}/injuries`;
   try {
     const resp = await withRetry(() => axios.get(url), {
       label: `injuries:${leagueSlug}`,

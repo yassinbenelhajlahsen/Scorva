@@ -3,6 +3,8 @@
 ## Data flow
 ESPN API → PostgreSQL → Express backend → React frontend
 
+Use `site.web.api.espn.com` for ESPN's site API, never `site.api.espn.com`: since Dec 2026, Akamai answers `site.api.espn.com` with 403 "Access Denied" for requests from Railway's network (it still works from home connections, so local runs won't show it). Both hosts serve identical payloads.
+
 ## Ingestion pipeline modules
 
 `eventProcessor.js` orchestrates a single ESPN event into Postgres and is the entry point for all other ingestion code. Its helpers are split across:
@@ -357,7 +359,7 @@ ESPN news articles fetched on demand (no DB table, no ingestion job).
 **Data flow**: ESPN `/news` endpoints (3 leagues) → `newsService.js` → Redis cache (5 min) → `GET /api/news` → frontend `useNews()` hook → `NewsSection` on Homepage.
 
 - `newsService.js` fetches all 3 leagues in parallel via `Promise.allSettled` (one league failing doesn't break the others), filters out roundup/tracker articles via `ROUNDUP_PATTERNS` regex list, sorts by `published` descending, guarantees at least 1 article per league in top results
-- ESPN URLs: `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/news?limit=12`
+- ESPN URLs: `site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/news?limit=12`
 - Article shape: `{ headline, description, url, imageUrl, published, league }`
 - Frontend: `NewsSection` renders 4 cards in a responsive grid; returns `null` on error (non-critical, never breaks the page); clicking a card opens `NewsPreviewModal` with article details and external link
 - Route mounted before auth-gated routes (`favoritesRoute`, `userRoute`) in `index.js` to avoid `router.use(requireAuth)` interception

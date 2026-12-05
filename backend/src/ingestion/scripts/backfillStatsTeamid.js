@@ -54,7 +54,7 @@ async function processGame(client, game) {
 
   // Fetch ESPN boxscore
   const sport = getSportPath(league);
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/summary?event=${eventid}`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${sport}/${league}/summary?event=${eventid}`;
 
   let resp;
   try {

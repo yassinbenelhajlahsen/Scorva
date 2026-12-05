@@ -59,7 +59,7 @@ async function processGame(game) {
   }
 
   const sportPath = getSportPath(league);
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/${league}/summary?event=${eventid}`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${sportPath}/${league}/summary?event=${eventid}`;
 
   let resp;
   try {

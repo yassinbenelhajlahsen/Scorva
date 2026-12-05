@@ -143,7 +143,7 @@ async function getLivePlays(league, eventId) {
   const sportPath = SPORT_PATH[league];
   if (!sportPath) return { plays: [], source: "none" };
 
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/playbyplay?event=${eventId}`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${sportPath}/playbyplay?event=${eventId}`;
 
   let resp;
   try {

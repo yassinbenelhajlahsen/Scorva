@@ -292,7 +292,7 @@ export async function processEvent(client, leagueSlug, event, { force = false } 
     }
 
     // Fetch boxscore
-    const boxscoreUrl = `https://site.api.espn.com/apis/site/v2/sports/${getSportPath(leagueSlug)}/${leagueSlug}/summary?event=${espnEventId}`;
+    const boxscoreUrl = `https://site.web.api.espn.com/apis/site/v2/sports/${getSportPath(leagueSlug)}/${leagueSlug}/summary?event=${espnEventId}`;
     let statsResp;
     try {
       statsResp = await withRetry(() => axios.get(boxscoreUrl), {

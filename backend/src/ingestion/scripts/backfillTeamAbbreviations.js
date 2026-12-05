@@ -31,7 +31,7 @@ const LEAGUES = ["nba", "nfl", "nhl"];
 
 async function fetchEspnTeams(league) {
   const sport = getSportPath(league);
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams?limit=100`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${sport}/${league}/teams?limit=100`;
   const resp = await axios.get(url, { timeout: 10000 });
   return resp.data?.sports?.[0]?.leagues?.[0]?.teams ?? [];
 }

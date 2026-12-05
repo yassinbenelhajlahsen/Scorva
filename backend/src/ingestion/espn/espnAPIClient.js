@@ -35,7 +35,7 @@ export async function withRetry(fn, { retries = 3, baseDelayMs = process.env.NOD
  */
 export async function getEventsByDate(dateString, leagueSlug) {
   const path = getSportPath(leagueSlug);
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${path}/${leagueSlug}/scoreboard?dates=${dateString}`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${path}/${leagueSlug}/scoreboard?dates=${dateString}`;
   try {
     const resp = await withRetry(() => axios.get(url), {
       label: `scoreboard:${leagueSlug}:${dateString}`,
@@ -53,7 +53,7 @@ export async function getEventsByDate(dateString, leagueSlug) {
  */
 export async function getTodayEvents(leagueSlug) {
   const path = getSportPath(leagueSlug);
-  const url = `https://site.api.espn.com/apis/site/v2/sports/${path}/${leagueSlug}/scoreboard`;
+  const url = `https://site.web.api.espn.com/apis/site/v2/sports/${path}/${leagueSlug}/scoreboard`;
   try {
     const resp = await axios.get(url);
     return resp.data.events || [];

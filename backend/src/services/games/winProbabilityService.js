@@ -51,7 +51,7 @@ export async function getWinProbability(league, espnEventId, isFinal) {
     ttl,
     async () => {
       const sport = getSportPath(league);
-      const url = `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/summary?event=${espnEventId}`;
+      const url = `https://site.web.api.espn.com/apis/site/v2/sports/${sport}/${league}/summary?event=${espnEventId}`;
 
       try {
         const resp = await axios.get(url, { timeout: 10000 });

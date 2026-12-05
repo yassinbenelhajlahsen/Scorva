@@ -26,7 +26,7 @@ function isRoundup(headline) {
 
 function buildUrl(league) {
   const sport = getSportPath(league);
-  return `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/news?limit=12`;
+  return `https://site.web.api.espn.com/apis/site/v2/sports/${sport}/${league}/news?limit=12`;
 }
 
 export function validUrl(str) {

@@ -93,7 +93,7 @@ describe("getWinProbability — ESPN URL construction", () => {
     mockAxiosGet.mockResolvedValue({ data: SAMPLE_ESPN_RESPONSE });
     await getWinProbability("nba", "401585757", true);
     expect(mockAxiosGet).toHaveBeenCalledWith(
-      "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401585757",
+      "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401585757",
       expect.objectContaining({ timeout: 10000 })
     );
   });
@@ -102,7 +102,7 @@ describe("getWinProbability — ESPN URL construction", () => {
     mockAxiosGet.mockResolvedValue({ data: SAMPLE_ESPN_RESPONSE });
     await getWinProbability("nfl", "401671773", true);
     expect(mockAxiosGet).toHaveBeenCalledWith(
-      "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401671773",
+      "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401671773",
       expect.any(Object)
     );
   });

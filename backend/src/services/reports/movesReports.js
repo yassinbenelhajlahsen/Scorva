@@ -9,7 +9,7 @@ const log = logger.child({ module: "movesReports" });
 
 function buildUrl(league) {
   const sport = getSportPath(league);
-  return `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/transactions?limit=200`;
+  return `https://site.web.api.espn.com/apis/site/v2/sports/${sport}/${league}/transactions?limit=200`;
 }
 
 function slugForName(name) {

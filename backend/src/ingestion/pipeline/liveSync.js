@@ -16,7 +16,7 @@ const LEAGUES = [
 ];
 
 const SCOREBOARD_URL = (sport, league) =>
-  `https://site.api.espn.com/apis/site/v2/sports/${sport}/${league}/scoreboard`;
+  `https://site.web.api.espn.com/apis/site/v2/sports/${sport}/${league}/scoreboard`;
 
 const TICK_MS = 15_000;
 const FULL_UPDATE_INTERVAL_MS = 120_000;
@@ -208,7 +208,7 @@ export async function tick(liveLeagues) {
                 try {
                   const sportPath = PLAYS_SPORT_PATH[slug];
                   const pbpRes = await fetch(
-                    `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/summary?event=${eventId}`
+                    `https://site.web.api.espn.com/apis/site/v2/sports/${sportPath}/summary?event=${eventId}`
                   );
                   if (pbpRes.ok) {
                     const pbpData = await pbpRes.json();

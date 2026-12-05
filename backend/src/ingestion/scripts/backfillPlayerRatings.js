@@ -56,7 +56,7 @@ async function main() {
 
   let ok = 0, fail = 0;
   for (const g of games) {
-    const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${g.eventid}`;
+    const url = `https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${g.eventid}`;
     let data;
     try {
       const resp = await axios.get(url, { timeout: 15000 });
