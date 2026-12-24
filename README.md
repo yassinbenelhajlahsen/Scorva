@@ -36,7 +36,7 @@ https://scorva.dev
 | Frontend   | React 19, React Router 7, TanStack Query v5, Tailwind CSS v4, Framer Motion, Recharts, Vite 6                                  |
 | Backend    | Node.js, Express 5, PostgreSQL (`pg`), Prisma 7 (schema/migrations only), Redis (ioredis), Pino, Helmet, Luxon                 |
 | Auth       | Supabase Auth — email/password + Google OAuth; JWT verified server-side                                                        |
-| AI         | OpenAI GPT-4o-mini (game summaries + summarization) · GPT-4.1-mini (chat agent, tool-calling) · `text-embedding-3-small` (RAG) · Tavily (web search) |
+| AI         | OpenAI GPT-6 Luna (game summaries, summarization, chat agent with tool-calling) · `text-embedding-3-small` (RAG) · Tavily (web search) |
 | Database   | PostgreSQL — `pg_trgm` GIN indexes, `pgvector` cosine similarity, window functions, `ON CONFLICT DO UPDATE`                    |
 | Deployment | Vercel (frontend) · Railway (API server + live sync worker)                                                                    |
 
@@ -175,7 +175,7 @@ A floating chat panel (FAB → slide-in panel) available on every page, powered 
 - **Tool-calling agent** — up to 5 rounds per turn; 14 tools: `search`, `get_games`, `get_game_detail`, `get_player_detail`, `get_standings`, `get_head_to_head`, `get_stat_leaders`, `get_player_comparison`, `get_team_stats`, `get_plays`, `get_teams`, `get_seasons`, `web_search`, `semantic_search`
 - **Semantic search (RAG)** — `semantic_search` tool performs cosine similarity search over `game_embeddings` (pgvector, 1536-dim `text-embedding-3-small` vectors). Embeddings are generated fire-and-forget whenever an AI game summary is saved. Best for narrative queries like "biggest upsets this week" or "overtime thrillers".
 - **Tool status streaming** — as tools execute, the agent emits SSE `status` events with friendly labels (e.g. "Checking standings · Fetching player stats") shown below the typing indicator; cleared once content begins streaming
-- **Conversation summarization** — once a conversation exceeds 20 messages, older messages are compressed via `gpt-4o-mini` and stored in `chat_conversations.summary`; the rolling summary is prepended to the system prompt each turn so no context is lost
+- **Conversation summarization** — once a conversation exceeds 20 messages, older messages are compressed via `gpt-6-luna` and stored in `chat_conversations.summary`; the rolling summary is prepended to the system prompt each turn so no context is lost
 - **Page context** — the frontend sends the current URL slug with each message; the backend resolves it to an entity name + ID via DB lookup (e.g. `/nba/players/lebron-james` → `{ name: "LeBron James", id: 2544 }`), injecting it into the system prompt so the model answers contextually without requiring clarification
 - **Conversation history** — stored in `chat_conversations` / `chat_messages` tables; last 10 messages loaded per turn (older context covered by rolling summary); cascade-deleted with the user's account
 - **Rate limiting** — `chatLimiter`: 30 requests per 15 minutes in production (IP-based), stricter than the AI summary limiter since each turn can trigger multiple LLM calls
@@ -183,7 +183,7 @@ A floating chat panel (FAB → slide-in panel) available on every page, powered 
 
 ### AI Game Summaries
 
-- On-demand, lazy-generated analysis for completed games via OpenAI GPT-4o-mini
+- On-demand, lazy-generated analysis for completed games via OpenAI GPT-6 Luna
 - Cache-first: summary stored in `games.ai_summary`, never regenerated after initial creation (~$0.0001/summary, ~$3/month at 1,000 daily unique views)
 - Produces 3–4 structured bullet points: why the winner won, top performances, key statistical advantages
 - Protected by `requireAuth` middleware + a dedicated stricter rate limiter (`aiLimiter`, 50 req/15 min in production)

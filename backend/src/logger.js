@@ -4,7 +4,11 @@ const isTest = process.env.NODE_ENV === "test";
 const isDev = !isTest && process.env.NODE_ENV !== "production";
 
 const logger = pino(
-  { level: isTest ? "silent" : process.env.LOG_LEVEL || "info" },
+  {
+    level: isTest ? "silent" : process.env.LOG_LEVEL || "info",
+    // Railway reads severity from string levels, not pino's default numbers
+    formatters: { level: (label) => ({ level: label }) },
+  },
   isDev
     ? pino.transport({
         target: "pino-pretty",

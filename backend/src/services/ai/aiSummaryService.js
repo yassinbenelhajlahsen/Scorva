@@ -764,7 +764,7 @@ export async function streamAISummary(gameData, league, onBullet, { signal } = {
 
   const stream = await Promise.race([
     openai.chat.completions.create({
-      model: "gpt-5-mini",
+      model: "gpt-6-luna",
       messages: [
         {
           role: "system",
@@ -777,7 +777,7 @@ export async function streamAISummary(gameData, league, onBullet, { signal } = {
         },
       ],
       max_completion_tokens: 300,
-      reasoning_effort: "minimal",
+      reasoning_effort: "none",
       stream: true,
     }),
     new Promise((_, reject) =>
@@ -826,7 +826,7 @@ export async function generateAISummary(gameData, league) {
   try {
     const completion = await Promise.race([
       openai.chat.completions.create({
-        model: "gpt-5-mini",
+        model: "gpt-6-luna",
         messages: [
           {
             role: "system",
@@ -839,7 +839,7 @@ export async function generateAISummary(gameData, league) {
           },
         ],
         max_completion_tokens: 300,
-        reasoning_effort: "minimal",
+        reasoning_effort: "none",
       }),
       new Promise((_, reject) =>
         setTimeout(() => reject(new Error("OpenAI request timeout")), 30000)

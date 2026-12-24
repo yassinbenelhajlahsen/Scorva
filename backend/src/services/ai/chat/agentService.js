@@ -150,7 +150,7 @@ export async function summarizeOlderMessages(messages, existingSummary) {
     : `Summarize the following conversation between a user and a sports assistant. Capture the key topics discussed, specific players/teams/stats mentioned, and the user's main interests. Be concise — 3-5 sentences.\n\n${formatted}`;
 
   const res = await openai.chat.completions.create({
-    model: "gpt-5-nano",
+    model: "gpt-6-luna",
     messages: [
       {
         role: "system",
@@ -159,7 +159,7 @@ export async function summarizeOlderMessages(messages, existingSummary) {
       { role: "user", content: prompt },
     ],
     max_completion_tokens: 300,
-    reasoning_effort: "minimal",
+    reasoning_effort: "none",
   });
 
   return res.choices[0].message.content.trim();
@@ -215,12 +215,13 @@ export async function runAgentLoop(history, pageContext, onDelta, { onStatus, co
     if (signal?.aborted) break;
 
     const stream = await openai.chat.completions.create({
-      model: "gpt-5-mini",
+      model: "gpt-6-luna",
       messages,
       tools: TOOL_DEFINITIONS,
       tool_choice: "auto",
       max_completion_tokens: 1024,
-      reasoning_effort: "minimal",
+      // Chat Completions rejects function tools on this model at any other effort
+      reasoning_effort: "none",
       stream: true,
     }, { signal });
 

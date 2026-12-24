@@ -22,8 +22,8 @@ const techStack = [
     category: "Auth & AI",
     items: [
       "Supabase Auth (email + OAuth)",
-      "OpenAI GPT-4o-mini (summaries)",
-      "GPT-4.1-mini (chat agent)",
+      "OpenAI GPT-6 Luna (summaries)",
+      "GPT-6 Luna (chat agent)",
       "pgvector RAG (embeddings)",
     ],
   },
@@ -47,7 +47,7 @@ const engineeringDecisions = [
   {
     title: "RAG-powered chat agent with tool calling",
     detail:
-      "GPT-4.1-mini runs a multi-round tool-calling loop (max 5 rounds) with 13 tools — live DB queries, web search, and a pgvector semantic search over game summary embeddings (text-embedding-3-small, 1536-dim). Page context is resolved to a named entity before the system prompt is built. Tool execution progress streams as real-time status events. Long conversations are automatically summarized via rolling compression so context is never lost.",
+      "GPT-6 Luna runs a multi-round tool-calling loop (max 5 rounds) with 13 tools — live DB queries, web search, and a pgvector semantic search over game summary embeddings (text-embedding-3-small, 1536-dim). Page context is resolved to a named entity before the system prompt is built. Tool execution progress streams as real-time status events. Long conversations are automatically summarized via rolling compression so context is never lost.",
   },
   {
     title: "SSE over WebSocket + pg_notify",

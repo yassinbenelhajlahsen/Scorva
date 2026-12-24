@@ -91,6 +91,10 @@ describe("chatAgentService — runAgentLoop", () => {
       (d) => deltas.push(d)
     );
 
+    expect(mockCreate.mock.calls[0][0]).toMatchObject({
+      model: "gpt-6-luna",
+      reasoning_effort: "none",
+    });
     expect(deltas).toEqual(["LeBron is scoring 28 points."]);
     expect(result).toBe("LeBron is scoring 28 points.");
   });
@@ -405,7 +409,7 @@ describe("chatAgentService — summarizeOlderMessages", () => {
     const result = await summarizeOlderMessages(messages, null);
 
     expect(mockCreate).toHaveBeenCalledTimes(1);
-    expect(mockCreate.mock.calls[0][0].model).toBe("gpt-5-nano");
+    expect(mockCreate.mock.calls[0][0].model).toBe("gpt-6-luna");
     expect(result).toBe("User asked about LeBron and standings.");
   });
 
